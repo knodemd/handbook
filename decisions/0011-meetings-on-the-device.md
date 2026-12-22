@@ -1,6 +1,6 @@
 # 0011 - Meetings and media on the device
 
-**Status:** proposed, 2026-11-14
+**Status:** accepted, 2026-12-22 (proposed 2026-11-14)
 
 This decision amends [0004](0004-product.md), which said "No AI inside the app".
 

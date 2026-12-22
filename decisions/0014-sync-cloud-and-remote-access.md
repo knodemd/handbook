@@ -1,6 +1,6 @@
 # 0014 - Sync, Knode Cloud and remote access for agents
 
-**Status:** proposed, 2026-11-18
+**Status:** accepted, 2026-12-22 (proposed 2026-11-18)
 
 This decision details the sync of [0005](0005-architecture.md) and the paid Knode Cloud of
 [0004](0004-product.md), and adds remote access for agents that do not run on the person's

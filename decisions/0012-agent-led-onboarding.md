@@ -1,6 +1,6 @@
 # 0012 - Onboarding is done by the person's agent first
 
-**Status:** proposed, 2026-11-17
+**Status:** accepted, 2026-12-22 (proposed 2026-11-17)
 
 ## Context
 

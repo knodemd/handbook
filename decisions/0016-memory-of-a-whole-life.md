@@ -1,6 +1,6 @@
 # 0016 - A memory of a whole life: Knode remembers, the agent acts
 
-**Status:** proposed, 2026-11-18 - for discussion, not yet agreed
+**Status:** accepted, 2026-12-22 (proposed 2026-11-18)
 
 This decision sets how the sources of [0010](0010-sources-and-plugins.md),
 [0011](0011-meetings-on-the-device.md) and [0013](0013-live-connectors.md), remote access

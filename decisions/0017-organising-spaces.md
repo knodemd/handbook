@@ -1,6 +1,6 @@
 # 0017 - How a person organises their spaces: one per audience, projects inside
 
-**Status:** proposed, 2026-11-23
+**Status:** accepted, 2026-12-22 (proposed 2026-11-23)
 
 ## Context
 

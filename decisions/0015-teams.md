@@ -1,6 +1,6 @@
 # 0015 - Teams: shared spaces, roles and admin
 
-**Status:** proposed, 2026-11-18
+**Status:** accepted, 2026-12-22 (proposed 2026-11-18)
 
 This decision details the shared and team spaces of v0.6 and the Teams plan of
 [0014](0014-sync-cloud-and-remote-access.md).
