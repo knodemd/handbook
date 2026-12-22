@@ -20,3 +20,4 @@ One file per important decision: `NNNN-short-title.md`, with **Context**, **Deci
 | [0013](0013-live-connectors.md) | Live connectors for chats and mail, in v0.4 (amends 0010) | Accepted |
 | [0014](0014-sync-cloud-and-remote-access.md) | Sync, Knode Cloud and remote access for agents (modes A and B) | Proposed |
 | [0015](0015-teams.md) | Teams: shared spaces, roles and admin | Proposed |
+| [0016](0016-memory-of-a-whole-life.md) | A memory of a whole life: Knode remembers, the agent acts | Proposed |
