@@ -107,22 +107,34 @@ in them, and nothing left the device.
 
 - **Sync:** Loro updates between devices, never the database itself.
 - **iCloud:** free, through CloudKit, for Mac, iPhone and iPad.
-- **Knode Cloud:** a Rust server with accounts, sync and end-to-end encryption (`cloud`).
 - **iPhone and iPad:** read, search and edit; save from the share sheet.
 - **In-person meetings:** record on the iPhone into a space, with the same consent rules as on the
   Mac ([knode#240](https://github.com/knodemd/knode/issues/240)).
 
-Done when: a note written on the Mac is on the iPhone at once, and the server cannot read it.
+Done when: a note written on the Mac is on the iPhone at once.
 
-## v0.6 - Collaboration and web
+## v0.6 - Knode Cloud, remote access and teams
 
-- **Sharing:** read-only links, shared spaces and team spaces with roles.
-- **Web app:** app.knode.md, with the core in WebAssembly and the same encryption.
+- **Knode Cloud:** a Rust server with accounts, sync and end-to-end encryption (`cloud`)
+  ([decision 0014](decisions/0014-sync-cloud-and-remote-access.md)).
+- **Remote access for agents:** Claude on the phone, claude.ai and other remote agents use Knode
+  through a remote MCP connector: mode A asks the person's Mac through a relay that cannot read
+  anything; mode B, switched on per space, answers from Knode Cloud when every device is off.
+- **Sharing:** read-only links, shared spaces and team spaces with roles and admin
+  ([decision 0015](decisions/0015-teams.md)).
 - **Payments:** Knode Cloud subscription, personal and per team.
 
-Done when: two people edit one space, each from their own device.
+Done when: the server cannot read a synced note, Claude on the phone finds it by asking, and two
+people edit one space, each from their own device.
 
-## v0.9 - Public beta
+## Later
+
+Not scheduled, and not assigned to anyone, until v0.6 is done
+([decision 0018](decisions/0018-one-maintainer.md)). The versions below keep their order.
+
+- **Web app:** app.knode.md, with the core in WebAssembly and the same encryption.
+
+### v0.9 - Public beta
 
 - **Quality:** search 10,000 nodes in under 10 ms; no data loss under stress tests.
 - **Security:** a review of the encryption and the server.
@@ -133,13 +145,13 @@ Done when: two people edit one space, each from their own device.
 
 Done when: ten people use it for a week without help and without losing anything.
 
-## v1.0 - Launch
+### v1.0 - Launch
 
 The Mac app through Homebrew and knode.md, the iPhone app on the App Store, Knode Cloud open.
 
 Done when: anyone installs it, connects their agents and starts in five minutes.
 
-## After v1.0
+### After v1.0
 
 - **Plugins:** an API in the core, run in WebAssembly and sandboxed, with `plugin-template` and a
   `plugins` registry. Plugins implement the same source interface as built-in sources.
