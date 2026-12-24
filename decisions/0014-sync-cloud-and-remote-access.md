@@ -146,3 +146,59 @@ and that is fine: people pay so it works without doing that.
   where it is switched on, and reversible.
 - Text an agent reads is still sent to that agent's model provider, local or remote. That is true
   today and does not change.
+
+## Amendment, 2026-12-24: remote access without a server first
+
+**Status:** proposed
+
+**What changes.** The first version of mode A has no relay and no Knode account. Knode Service serves
+MCP over HTTP on a port of `127.0.0.1`, off by default, and is itself the OAuth 2.1 authorization
+server. The person makes that one port reachable with Tailscale Funnel, which Knode sets up after
+asking, or with any `https` proxy of their own. It is free and works without Knode Cloud.
+
+**Why.**
+
+- With Funnel, TLS ends on the person's computer. This is what the strict relay promised, today, with
+  no server to run, pay for or secure.
+- Nothing about it is lost later: the endpoint, the sign-in, the approval and the permissions are the
+  ones the relay needs. The relay only replaces how the port is reached.
+- It shows whether people use Knode from their phone before a service is built for it.
+
+**How a person approves an agent.** There is no password in the browser. The page shows a short code
+and the person types it in Knode, with the name of the agent, where the browser goes back to, and a
+choice of spaces and of read or write. The name is shown as what the program claims. Knode never shows the code, so somebody else's request cannot be
+approved by a hurried click. Each approval makes an agent as in 0008: its own key, grants and name in
+the history, revoked at any time. The name starts with `remote-`, which no agent of the computer can
+have, so a program elsewhere never shares a name, a key or a grant with a local one.
+
+**What the clients need today** (checked in their documentation on 2026-12-24): the MCP specification
+of 2026-07-28 has no sessions, prefers client metadata documents and deprecates dynamic registration.
+Claude and ChatGPT accept both. Knode offers both, and also answers clients of earlier versions of the
+protocol. Sign-in is for public clients with PKCE (`none`). Claude's document declares `none`. That of
+ChatGPT prefers `private_key_jwt` and lists `none` too, and OpenAI says it uses a method both sides
+list. So Knode does not verify signed assertions, and refuses a client that offers nothing else.
+[Claude](https://claude.com/docs/connectors/building/authentication),
+[ChatGPT](https://developers.openai.com/plugins/build/auth).
+
+**The public port lives as long as Knode listens.** Funnel in the background outlives the program that
+asked for it, and what comes in carries the tokens of the agents. So Knode publishes after it listens,
+takes the port away before it stops, and says "off" only after Tailscale confirms it. A Unix socket
+would leave no port to take, but Tailscale only leads to one when root sets it. A secret
+path tells Knode who asks, not Tailscale who answers. Neither was used.
+
+**Limits.**
+
+- After a crash, the public port leads to a local port where nobody listens until Knode starts again.
+  Another program or user of that computer could take it and receive tokens.
+- The computer must be on, awake and connected. Nobody answers for it.
+- It needs a Tailscale account, or a proxy the person runs. Tailscale knows the address and who
+  connects, not the content. The public host name shows the names of the computer and the tailnet.
+- The address is public. Strangers reach the sign-in page, so the service has limits, and an attack on
+  it could make remote access slow. Local agents do not go through it.
+- A refresh token used twice ends the connection. A program that loses an answer must be approved again.
+- A person can still be talked into typing a stranger's code. The page and the app warn about it.
+
+**What stays.** The relay of mode A, for people who do not want Tailscale, and mode B, where Knode Cloud
+answers with every device off, come later as described above, with Knode Cloud. In the table of what is
+free, "Remote access, mode A" becomes: free with Tailscale or a proxy of one's own; the relay of Knode
+Cloud is in Personal.
