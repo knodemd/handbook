@@ -92,6 +92,8 @@ themselves, on the device (decisions [0010](decisions/0010-sources-and-plugins.m
   with decisions and action items ([knode#230](https://github.com/knodemd/knode/issues/230)).
 - **Voice Memos:** new memos brought in as they happen
   ([knode#231](https://github.com/knodemd/knode/issues/231)).
+- **Granola:** for people who already record with it, its meetings come in with their summary and
+  transcript ([knode#460](https://github.com/knodemd/knode/issues/460)).
 - **Personal media:** photos, videos and audio added to a space with the original kept
   ([knode#236](https://github.com/knodemd/knode/issues/236)), audio and video transcribed ([knode#237](https://github.com/knodemd/knode/issues/237)), photos read with OCR and on-device labels,
   with date and place as properties ([knode#238](https://github.com/knodemd/knode/issues/238)), and the Photos library for chosen albums
@@ -110,6 +112,8 @@ in them, and nothing left the device.
 - **iPhone and iPad:** read, search and edit; save from the share sheet.
 - **In-person meetings:** record on the iPhone into a space, with the same consent rules as on the
   Mac ([knode#240](https://github.com/knodemd/knode/issues/240)).
+- **Apple Watch:** record a voice note or a conversation from the wrist; the iPhone turns it into
+  text ([knode#461](https://github.com/knodemd/knode/issues/461)).
 
 Done when: a note written on the Mac is on the iPhone at once.
 
