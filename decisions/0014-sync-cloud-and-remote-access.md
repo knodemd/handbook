@@ -149,7 +149,7 @@ and that is fine: people pay so it works without doing that.
 
 ## Amendment, 2026-12-24: remote access without a server first
 
-**Status:** proposed
+**Status:** accepted, 2026-12-31 (proposed 2026-12-24)
 
 **What changes.** The first version of mode A has no relay and no Knode account. Knode Service serves
 MCP over HTTP on a port of `127.0.0.1`, off by default, and is itself the OAuth 2.1 authorization
