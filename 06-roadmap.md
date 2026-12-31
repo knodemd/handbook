@@ -12,7 +12,7 @@ Brand kit, handbook, licences, knode.md.
 Knode working with Claude Code every day.
 
 **Status:** built and checked end to end with Claude Code. It waits for its first release: signing,
-notarisation and Homebrew ([knode#13](https://github.com/knodemd/knode/issues/13)).
+notarisation and Homebrew ([knode#69](https://github.com/knodemd/knode/issues/69)).
 
 - **Format:** draft specification v0: the `.knode` package, `manifest.json`, tables for nodes, links
   and provenance, time-ordered ids (ULID), an example space.
@@ -34,7 +34,7 @@ Done when: it is used for a week straight and Claude finds what was worked out d
 out and back with Obsidian, a live Markdown folder, every agent connected and all but Windsurf's
 Cascade captured, Linux builds and `install.sh`. Left: checks on real data (an Obsidian vault, real
 session files of each agent), Homebrew on Linux, and the release
-([knode#68](https://github.com/knodemd/knode/issues/68)).
+([knode#69](https://github.com/knodemd/knode/issues/69), the first one, which also carries v0.1 and v0.3).
 
 - **Spaces:** several `.knode` files, switched like Apple Music libraries; create, rename, icon.
 - **Folders:** which projects and folders feed each space; capture off per project.
