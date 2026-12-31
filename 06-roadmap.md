@@ -47,15 +47,12 @@ session files of each agent), Homebrew on Linux, and the release
 
 Done when: a work agent sees nothing personal, and an Obsidian vault goes in and out unchanged.
 
-## v0.3 - Map and import - in progress
+## v0.3 - Map and import - built
 
-**Status:** in: graph, canvas and typed links in the Mac app; attachments; editing together with
-Loro; search by meaning and hybrid search in the app, Knode Service, MCP and the CLI, on Linux arm64
-too; every importer in `knode import` (chat exports, Apple Notes, Bear, Notion, Evernote, PDF, web,
-Kindle, Readwise exports); the Markdown folder both ways. Left: the app asking about files deleted
-from the folder, Readwise through its API, checks against real exports and on a real space (search
-quality and speed), musl builds for Linux, and the release
-([knode#69](https://github.com/knodemd/knode/issues/69)).
+**Status:** built: graph, canvas and typed links in the Mac app; attachments; editing together with
+Loro; search by meaning and hybrid search in the app, Knode Service, MCP and the CLI; every importer in
+`knode import`; the Markdown folder both ways; musl builds for Linux. Left: Readwise through its API,
+checks against real exports, and the release ([knode#69](https://github.com/knodemd/knode/issues/69)).
 
 - **Map:** graph and canvas with saved positions; typed links and backlinks.
 - **Search:** local semantic search (a small model and sqlite-vec) and hybrid search for agents.
@@ -69,11 +66,19 @@ quality and speed), musl builds for Linux, and the release
 
 Done when: everything already written comes in and is found by meaning, not by words.
 
-## v0.4 - Capture life
+## v0.4 - Capture life - built
 
 Sources that bring chats, mail, meetings, calendar, messages and personal media into a space by
 themselves, on the device (decisions [0010](decisions/0010-sources-and-plugins.md),
 [0011](decisions/0011-meetings-on-the-device.md) and [0013](decisions/0013-live-connectors.md)).
+
+**Status:** built: every source below, in the Mac app and in `knode sources`; recordings written by
+models that run on the device and tell the voices apart. Left: checks with real accounts, and the
+registrations of Knode with Telegram, Google and Slack
+([knode#301](https://github.com/knodemd/knode/issues/301),
+[knode#302](https://github.com/knodemd/knode/issues/302),
+[knode#303](https://github.com/knodemd/knode/issues/303)): until then a build without them shows
+Telegram and Slack as coming soon, and Gmail comes in through Apple Mail or an app password.
 
 - **Sources:** one interface for importers and connectors, switched on per space in Settings >
   Sources ([knode#226](https://github.com/knodemd/knode/issues/226)), with connect, pause and
@@ -105,7 +110,11 @@ Done when: a WhatsApp message, an email and a Telegram message arrive within a m
 exporting anything; a meeting, a voice memo and a whiteboard photo are found by what was said or written
 in them, and nothing left the device.
 
-## v0.5 - Sync and iPhone
+## v0.5 - Sync and iPhone - built
+
+**Status:** built: sync through iCloud, a folder or a server; the app for iPhone and iPad, and the one
+for Apple Watch. Left: the App Store, and checks on real devices
+([knode#33](https://github.com/knodemd/knode/issues/33)).
 
 - **Sync:** Loro updates between devices, never the database itself.
 - **iCloud:** free, through CloudKit, for Mac, iPhone and iPad.
@@ -117,7 +126,12 @@ in them, and nothing left the device.
 
 Done when: a note written on the Mac is on the iPhone at once.
 
-## v0.6 - Knode Cloud, remote access and teams
+## v0.6 - Knode Cloud, remote access and teams - in progress
+
+**Status:** in: the server, that anyone can host, with end-to-end encryption; shared spaces with roles;
+read-only links; remote access for agents, which reaches the person's Mac through Tailscale. Left: the
+repository of the server, which opens with the first release; Knode Cloud run by us, with its
+payments; and answers when every device is off.
 
 - **Knode Cloud:** a Rust server with accounts, sync and end-to-end encryption (`cloud`)
   ([decision 0014](decisions/0014-sync-cloud-and-remote-access.md)).
