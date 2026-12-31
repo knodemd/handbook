@@ -27,7 +27,8 @@ Whoever answers:
 
 It is private until there is a fix.
 
-1. **Report.** By email to [oss@knode.md](mailto:oss@knode.md), as
+1. **Report.** With *Security > Report a vulnerability* in the repository, or by email to
+   [oss@knode.md](mailto:oss@knode.md), as
    [SECURITY.md](https://github.com/knodemd/.github/blob/main/SECURITY.md) says.
 2. **Acknowledge**, within three working days: that it arrived, and who is looking.
 3. **Triage.** Repeat it with a made-up space, and give it a level:
