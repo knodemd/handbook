@@ -16,6 +16,8 @@ work, and how to use the brand. If something about the project isn't written her
 | 5 | [Brand](05-brand.md): how the brand works and where to find everything |
 | 6 | [Roadmap](06-roadmap.md): where we are and what comes next |
 | 7 | [Releasing](07-releasing.md): versions, the changelog, signing, and publishing a release |
+| 8 | [Service registrations](08-service-registrations.md): Knode's accounts with Google, Slack and Telegram |
+| 9 | [Support and security](09-support-and-security.md): where people get help, and what happens with a security report |
 | 8 | [Service registrations](08-service-registrations.md): registering Knode with Google, Slack and Telegram, and where the values go |
 | | [Decisions](decisions/): the log of important decisions and why we made them |
 
