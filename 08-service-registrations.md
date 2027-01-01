@@ -16,9 +16,9 @@ moved, the field it names is still the one to fill.
 
 ## Before you start
 
-- [ ] **The privacy policy and terms are live** at `https://knode.md/privacy` and
-      `https://knode.md/terms` ([knodemd/web](https://github.com/knodemd/web), reviewed by the
-      owners with legal advice first). Google and Slack both check them.
+- [x] **The privacy policy and terms are live** at `https://knode.md/privacy` and
+      `https://knode.md/terms` ([knodemd/web](https://github.com/knodemd/web)), and the help page at
+      `https://knode.md/support`. Google and Slack check them.
 - [ ] **A project address** for the consoles, such as `oss@knode.md`, that more than one owner
       reads. Use it as the support and developer contact everywhere below.
 - [ ] **The logo**: the app icon from knodemd/brand (`07 App Icon`), as a square PNG of 120x120
@@ -177,8 +177,8 @@ What is known and what is not:
 - **Known, from Google's policy:** the security assessment is required when restricted-scope data
   is stored on or passes through a server. Google's guidance has said that local client apps,
   whose data is processed and stored only on the person's device, do not need it. Knode is one:
-  mail goes from Google's API straight to the device, and no Knode server exists. **Say so
-  plainly in the justification and the questionnaire.**
+  mail goes from Google's API straight to the device, and only an end-to-end encrypted copy leaves it,
+  if the person turns on sync. **Say so plainly in the justification and the questionnaire.**
 - **Uncertain:** whether the reviewer accepts the local-only exemption for Gmail in practice
   (developers report being asked for CASA anyway), and how long the review takes (decision 0013
   estimated about six weeks; it can be longer).
@@ -358,8 +358,9 @@ Telegram), replace the secret, cut a release, then delete the old value at the s
 > connectors bring in what the person chooses to connect, so they and their agents can search it
 > later. The Gmail connector uses Sign in with Google to read the person's mail with the
 > gmail.readonly scope and writes each thread as a note in the person's Knode space on their
-> device. Mail goes directly from the Gmail API to the device. There is no Knode account and no
-> Knode server: Knode's developers never receive, store or see any mail. The connector cannot
+> device. Mail goes directly from the Gmail API to the device. It does not pass through any server of
+> Knode. If the person turns on sync, their notes are encrypted on the device first, so whoever runs
+> the server cannot read them. Knode's developers never see any mail. The connector cannot
 > send, modify or delete mail. The person can exclude labels, pause or disconnect at any time,
 > and disconnecting removes the token from the system keychain.
 
@@ -373,8 +374,8 @@ Telegram), replace the secret, cut a release, then delete the old value at the s
 > content and the history API, which gmail.metadata does not give (no bodies) and which
 > gmail.labels or gmail.send do not cover. gmail.readonly is the narrowest scope that allows it;
 > Knode does not ask for gmail.modify or full mail access because it never changes, sends or
-> deletes mail. The data is processed and stored only on the person's device: there is no Knode
-> server, and no Gmail data is transmitted to Knode or to any third party by Knode. It is never
+> deletes mail. The data is processed and stored on the person's device. It leaves it only if the
+> person turns on sync, end-to-end encrypted, or lets an AI agent they chose read it. It is never
 > used for advertising, sold, read by people, or used to train AI or machine-learning models.
 
 ### Limited Use statement (privacy policy, verification form)
