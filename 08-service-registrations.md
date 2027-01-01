@@ -191,9 +191,15 @@ What is known and what is not:
 
 ## Slack
 
-**State on 1 January 2027:** the app exists, in the workspace Knode of the project, and works there. It
-cannot be installed in others until its redirect URL changes: Slack does not distribute an app whose
-redirect URLs are `http://localhost` ([knode#519](https://github.com/knodemd/knode/issues/519)).
+**State on 1 January 2027:** the app exists, in the workspace Knode of the project, and works there.
+**Its public distribution is off**, and turning it on is a decision of the owners, not a formality. Slack's
+[API terms](https://slack.com/terms-of-service/api) forbid an app offered to other organisations to bulk
+export their messages, ask for the explicit authorisation of each one, and need a separate agreement when the
+app connects to something people pay for, as Knode Cloud will be. Its Marketplace does not take apps that
+export or back up messages. Ask Slack in writing first.
+
+Slack distributes no app that redirects to `http://localhost`, and refreshes no token without the secret for
+one that redirects to a web page. An address of the app's own has neither problem.
 
 ### 1. Create the app from a manifest
 
@@ -216,9 +222,7 @@ display_information:
   background_color: "#17123a"
 oauth_config:
   redirect_urls:
-    - http://localhost:47821/slack/callback
-    - http://localhost:47822/slack/callback
-    - http://localhost:47823/slack/callback
+    - knode://slack/callback
   scopes:
     user:
       - channels:history
@@ -237,18 +241,17 @@ settings:
 ```
 
 The redirect URLs and scopes come from the connector:
-`REDIRECT_PORTS` / `REDIRECT_PATH` and `USER_SCOPES` in
+`REDIRECT_URI` and `USER_SCOPES` in
 `core/crates/knode-ingest/src/chats/slack_live/oauth.rs`. If the code changes them, change the
 app too. There is no bot user and no bot scope: the app works with a user token only, and Socket
 Mode stays off (Marketplace apps cannot use it). Pick the background colour from the brand.
 
 ### 2. OAuth & Permissions
 
-1. **OAuth & Permissions**: check the three redirect URLs and the nine **User Token Scopes**.
-2. **Turn on PKCE** in the same page (the PKCE section). Without it Slack treats a `localhost`
-   redirect as a server redirect and the connector's exchange, which sends no client secret,
-   fails. Turning it on marks the app as a public client and cannot be undone without Slack
-   support; that is what we want.
+1. **OAuth & Permissions**: check the redirect URL and the nine **User Token Scopes**.
+2. **Turn on PKCE** in the same page (the PKCE section). Without it Slack refuses a redirect that is not
+   a web page, and asks for a client secret the connector does not have. Turning it on marks the app as
+   a public client and cannot be undone without Slack support; that is what we want.
 3. **Token rotation** is on from the manifest: tokens last 12 hours and the connector refreshes
    them; refresh tokens of PKCE apps last 30 days.
 
@@ -259,7 +262,7 @@ Mode stays off (Marketplace apps cannot use it). Pick the background colour from
    connector uses PKCE and receives no events. Do not put them anywhere.
 2. **Basic Information > Display Information**: upload the 512-2000 px icon, check the name and
    descriptions.
-3. **Manage Distribution**, once [knode#519](https://github.com/knodemd/knode/issues/519) is done: tick the checklist (it asks for the redirect URLs and that no
+3. **Manage Distribution**, once the owners decide it (see above): tick the checklist (it asks for the redirect URLs and that no
    credentials are hard-coded), confirm **Remove Hard Coded Information**, and
    **Activate Public Distribution**. Other workspaces can now install Knode; until the
    Marketplace listing is approved, the connector runs at the lower limits (one history call a
