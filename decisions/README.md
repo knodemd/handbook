@@ -22,4 +22,5 @@ One file per important decision: `NNNN-short-title.md`, with **Context**, **Deci
 | [0015](0015-teams.md) | Teams: shared spaces, roles and admin | Accepted |
 | [0016](0016-memory-of-a-whole-life.md) | A memory of a whole life: Knode remembers, the agent acts | Accepted |
 | [0017](0017-organising-spaces.md) | How a person organises their spaces: one per audience, projects inside | Accepted |
-| [0018](0018-one-maintainer.md) | One active maintainer: no release yet, the Mac first, then the iPhone | Accepted |
+| [0018](0018-one-maintainer.md) | One active maintainer: no release yet, the Mac first, then the iPhone (amended by 0019) | Accepted |
+| [0019](0019-a-beta-of-the-command.md) | A beta of the command before the Developer ID (amends 0018) | Accepted |

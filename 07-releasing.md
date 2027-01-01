@@ -130,9 +130,15 @@ repository, an issue or a log ([chapter 4](04-building-in-public.md)):
 | `APPLE_API_KEY_ID` | The key's id |
 | `APPLE_API_ISSUER_ID` | The issuer id of the App Store Connect team |
 
-There is no unsigned Mac path: when any of these secrets is missing, the Mac job fails with a
-message naming it, and the draft has the Linux builds only. Set all six before pushing the first
-release tag, or before re-running the failed jobs.
+A stable version has no unsigned Mac path: when any of these secrets is missing, the Mac job fails with
+a message naming it, and the draft has the Linux builds only. Set all six before pushing its tag, or
+before re-running the failed jobs.
+
+**A pre-release with none of the six is a beta of the command**
+([decision 0019](decisions/0019-a-beta-of-the-command.md)): the Mac job builds the binaries, signs them
+without a certificate and packages them, and makes no app. With some of the six and not all, it fails, as
+a stable version does. Publish it as a pre-release, then run the deploy workflow of `web`, so that
+`agents.md` and the install page offer it.
 
 The workflow imports the certificate into a temporary keychain. A final step, which runs even when
 an earlier one fails, deletes the keychain and any certificate or key file written during the job.
