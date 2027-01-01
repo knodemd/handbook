@@ -150,7 +150,9 @@ people edit one space, each from their own device.
 Not scheduled, and not assigned to anyone, until v0.6 is done
 ([decision 0018](decisions/0018-one-maintainer.md)). The versions below keep their order.
 
-- **Web app:** app.knode.md, with the core in WebAssembly and the same encryption.
+- **Web app:** app.knode.md ([knode#41](https://github.com/knodemd/knode/issues/41)), with the core in
+  WebAssembly ([knode#39](https://github.com/knodemd/knode/issues/39)) and the same encryption. Both
+  issues are closed until then, as those of [After v1.0](#after-v10) are.
 
 ### v0.9 - Public beta
 
@@ -171,9 +173,20 @@ Done when: anyone installs it, connects their agents and starts in five minutes.
 
 ### After v1.0
 
-- **Plugins:** an API in the core, run in WebAssembly and sandboxed, with `plugin-template` and a
-  `plugins` registry. Plugins implement the same source interface as built-in sources.
+Not scheduled. Their issues are closed as not planned, so the open ones are only what is being done. Each
+is opened again when its turn comes, or when someone wants to take it: say so in the issue.
+
+- **Plugins:** an API in the core, run in WebAssembly and sandboxed
+  ([knode#61](https://github.com/knodemd/knode/issues/61)), with `plugin-template` and a `plugins` registry
+  ([knode#62](https://github.com/knodemd/knode/issues/62)). Plugins implement the same source interface as
+  built-in sources.
 - **Plugin sources:** a browser highlights extension
-  ([knode#234](https://github.com/knodemd/knode/issues/234)), and podcast and video transcripts ([knode#235](https://github.com/knodemd/knode/issues/235)).
-- **Integrations:** Raycast, Obsidian, VS Code.
-- **Platforms:** Android and Windows, native on the same core.
+  ([knode#234](https://github.com/knodemd/knode/issues/234)), and podcast and video transcripts
+  ([knode#235](https://github.com/knodemd/knode/issues/235)).
+- **Integrations:** Raycast ([knode#63](https://github.com/knodemd/knode/issues/63)), Obsidian
+  ([knode#64](https://github.com/knodemd/knode/issues/64)) and VS Code
+  ([knode#65](https://github.com/knodemd/knode/issues/65)).
+- **Platforms:** Android ([knode#66](https://github.com/knodemd/knode/issues/66)) and Windows
+  ([knode#67](https://github.com/knodemd/knode/issues/67)), native on the same core.
+- **Windsurf's conversations** ([knode#280](https://github.com/knodemd/knode/issues/280)), if Windsurf
+  offers a copy that can be read.
