@@ -191,6 +191,10 @@ What is known and what is not:
 
 ## Slack
 
+**State on 1 January 2027:** the app exists, in the workspace Knode of the project, and works there. It
+cannot be installed in others until its redirect URL changes: Slack does not distribute an app whose
+redirect URLs are `http://localhost` ([knode#519](https://github.com/knodemd/knode/issues/519)).
+
 ### 1. Create the app from a manifest
 
 1. Sign in at [api.slack.com/apps](https://api.slack.com/apps) with the account of a workspace the
@@ -209,7 +213,7 @@ display_information:
     connect can find what was said. It only reads: it cannot post, edit or delete anything. Your
     messages go straight from Slack to your device; no Knode server receives them. You choose
     which conversations to exclude, and can disconnect at any time.
-  background_color: "#111111"
+  background_color: "#17123a"
 oauth_config:
   redirect_urls:
     - http://localhost:47821/slack/callback
@@ -255,7 +259,7 @@ Mode stays off (Marketplace apps cannot use it). Pick the background colour from
    connector uses PKCE and receives no events. Do not put them anywhere.
 2. **Basic Information > Display Information**: upload the 512-2000 px icon, check the name and
    descriptions.
-3. **Manage Distribution**: tick the checklist (it asks for the redirect URLs and that no
+3. **Manage Distribution**, once [knode#519](https://github.com/knodemd/knode/issues/519) is done: tick the checklist (it asks for the redirect URLs and that no
    credentials are hard-coded), confirm **Remove Hard Coded Information**, and
    **Activate Public Distribution**. Other workspaces can now install Knode; until the
    Marketplace listing is approved, the connector runs at the lower limits (one history call a
