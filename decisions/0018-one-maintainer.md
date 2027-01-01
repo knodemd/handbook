@@ -1,6 +1,6 @@
 # 0018 - One active maintainer: no release yet, the Mac first, then the iPhone
 
-**Status:** accepted, 2026-12-22
+**Status:** accepted, 2026-12-22. Amended by [0019](0019-a-beta-of-the-command.md): the command has a beta.
 
 ## Context
 
