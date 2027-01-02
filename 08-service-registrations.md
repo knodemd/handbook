@@ -90,7 +90,10 @@ Google only accepts a home page, privacy policy and authorised domain it has see
 
 **APIs & Services > OAuth consent screen** opens the Google Auth Platform. Click **Get started**.
 
-1. **App information**: App name `Knode`; User support email: the project address.
+1. **App information**: App name `Knode`; User support email: the project address. Google only
+   offers the address of the account you are signed in with and the Google Groups it owns, so this
+   needs an account or a group of the project. Another address works in Testing, where only test
+   users see it, but change it before the verification.
 2. **Audience**: **External**.
 3. **Contact information**: the project address. Agree to the Google API Services User Data
    Policy, **Create**.
