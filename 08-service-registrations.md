@@ -194,12 +194,20 @@ What is known and what is not:
 
 ## Slack
 
-**State on 1 January 2027:** the app exists, in the workspace Knode of the project, and works there.
-**Its public distribution is off**, and turning it on is a decision of the owners, not a formality. Slack's
-[API terms](https://slack.com/terms-of-service/api) forbid an app offered to other organisations to bulk
-export their messages, ask for the explicit authorisation of each one, and need a separate agreement when the
-app connects to something people pay for, as Knode Cloud will be. Its Marketplace does not take apps that
-export or back up messages. Ask Slack in writing first.
+**State on 2 January 2027:** the app exists, in the workspace Knode of the project, and **its public
+distribution is on**: any workspace can install it, if its own rules about apps allow it. An owner decided it
+without asking Slack first. What stays open:
+
+- Slack's [API terms](https://slack.com/terms-of-service/api) forbid an app offered to other organisations to
+  bulk export their messages, ask for the explicit authorisation of each one, and need a separate agreement when
+  the app connects to something people pay for. Slack can limit or remove an app it finds against them. Look at
+  this again before Knode Cloud has a price.
+- Its Marketplace does not take apps that export or back up messages, so the lower limits may stay.
+- If the app is removed, people can still import the export of their own workspace, or register an app of their
+  own and give Knode its client id.
+
+**Manage Distribution > Deactivate Public Distribution** turns it off. That also removes Knode from every other
+workspace that installed it.
 
 Slack distributes no app that redirects to `http://localhost`, and refreshes no token without the secret for
 one that redirects to a web page. An address of the app's own has neither problem.
@@ -265,7 +273,7 @@ Mode stays off (Marketplace apps cannot use it). Pick the background colour from
    connector uses PKCE and receives no events. Do not put them anywhere.
 2. **Basic Information > Display Information**: upload the 512-2000 px icon, check the name and
    descriptions.
-3. **Manage Distribution**, once the owners decide it (see above): tick the checklist (it asks for the redirect URLs and that no
+3. **Manage Distribution** (done, see above): tick the checklist (it asks for the redirect URLs and that no
    credentials are hard-coded), confirm **Remove Hard Coded Information**, and
    **Activate Public Distribution**. Other workspaces can now install Knode; until the
    Marketplace listing is approved, the connector runs at the lower limits (one history call a
